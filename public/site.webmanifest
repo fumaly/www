@@ -1,0 +1,13 @@
+{
+  "name": "Fumaly",
+  "short_name": "Fumaly",
+  "description": "Fumaly is a software company that builds open-source developer tools.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
