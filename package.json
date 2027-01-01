@@ -1,0 +1,24 @@
+{
+  "name": "fumaly-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "jango dev",
+    "build": "jango build",
+    "preview": "jango preview",
+    "start": "jango start",
+    "routes": "jango routes",
+    "check": "jango check",
+    "typecheck": "tsc --noEmit",
+    "deploy": "jango deploy"
+  },
+  "dependencies": {
+    "@fontsource/rubik": "^6.0.1",
+    "jango-web": "^0.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}
