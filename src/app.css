@@ -1,0 +1,196 @@
+/**
+ * Fumaly — monochrome theme taken from the logo:
+ * pure black field (#000) and pure white brush mark (#fff).
+ */
+:root {
+  color-scheme: dark;
+  --black: #000000;
+  --white: #ffffff;
+  --muted: #9a9a9a; /* footer text; 7:1 contrast on black */
+  --underline: rgb(255 255 255 / 0.35);
+  --column: 608px; /* 568px of content + 20px side padding, as before */
+  --font:
+    "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial,
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--black);
+}
+
+body,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font: normal 16px/1.5 var(--font);
+  color: var(--white);
+  -webkit-text-size-adjust: 100%;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+::selection {
+  background: var(--white);
+  color: var(--black);
+}
+
+img {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+p,
+ul {
+  margin-bottom: 15px;
+}
+
+ul {
+  margin-left: 30px;
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Layout */
+.shell {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 12px;
+  padding: 8px 14px;
+  background: var(--white);
+  color: var(--black);
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  left: 12px;
+  z-index: 10;
+}
+
+.site-header {
+  width: min(var(--column), 100%);
+  margin: 0 auto;
+  padding: 40px 20px 0;
+}
+
+.brand {
+  display: inline-block;
+  line-height: 0;
+}
+
+.brand img {
+  display: block;
+  height: 64px;
+  width: auto;
+}
+
+main {
+  flex: 1;
+  width: min(var(--column), 100%);
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+  font-size: 24px;
+}
+
+@media screen and (max-width: 600px) {
+  .site-header {
+    padding-top: 28px;
+  }
+
+  .brand img {
+    height: 52px;
+  }
+
+  main {
+    padding: 20px 20px 60px;
+    font-size: 20px;
+  }
+}
+
+/* Links: white, underlined; invert to black-on-white on hover */
+main a {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  border-radius: 2px;
+}
+
+main a:hover {
+  color: var(--black);
+  background: var(--white);
+  box-shadow: 0 0 0 0.12em var(--white);
+  text-decoration-color: transparent;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+footer p {
+  margin: 0;
+  padding: 0 20px 24px;
+}
+
+footer a,
+footer a:visited {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main a,
+  footer a,
+  .brand img {
+    transition:
+      color 120ms ease,
+      background-color 120ms ease,
+      box-shadow 120ms ease,
+      opacity 120ms ease;
+  }
+}
+
+.brand:hover img {
+  opacity: 0.8;
+}
